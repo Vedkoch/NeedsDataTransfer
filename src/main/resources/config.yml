@@ -1,0 +1,65 @@
+# Need's DataTransfer
+# Seconds you have to type /datatransfer confirm
+confirm-timeout-seconds: 30
+
+# Wait after both accounts are offline, so the server and other plugins
+# can finish saving. Raise this on slow servers. 20 ticks = 1 second.
+save-delay-ticks: 100
+
+copy:
+  # Inventory, armor, offhand, ender chest, XP, health, hunger, effects,
+  # gamemode, location, respawn point, recipes, plugin data stored on the player
+  player-data: true
+  # Kills, deaths, playtime, blocks mined and every other vanilla statistic
+  statistics: true
+  advancements: true
+  # Scoreboard scores (many kill streak / kill counter setups) and team
+  scoreboard: true
+  # Files and entries in plugins/ that belong to the source player
+  # (EssentialsX homes and money, PlayerVaultsX vaults, etc.)
+  plugin-files: true
+  # Balance through Vault, for economy plugins that do not use files
+  vault-economy: true
+  # Rows in SQLite databases (found automatically in plugins/) and MySQL (below).
+  # SQLite databases are only found when plugin-files is also true.
+  databases: true
+
+databases:
+  # Columns with these names are also matched by player NAME, for plugins without UUIDs
+  name-columns: [player, player_name, playername, username, user_name, last_name, lastname, owner_name]
+  # Table names to leave alone, for example large log tables
+  excluded-tables: []
+  max-rows-per-table: 5000
+  # MySQL / MariaDB cannot be detected. Add each database your plugins use.
+  # Replace "mysql: []" with entries like this:
+  # mysql:
+  #   - url: "jdbc:mysql://localhost:3306/minecraft"
+  #     user: "root"
+  #     password: "change-me"
+  mysql: []
+
+plugin-scan:
+  # Plugin folders that are never touched
+  excluded-folders:
+    - LuckPerms
+    - CoreProtect
+    - bStats
+    - spark
+  # Sub-folders with these names are skipped
+  excluded-subfolders: [backups, backup, logs, cache]
+  max-depth: 6
+  # Also copy files named after the player, e.g. data/Steve.yml
+  match-player-names: true
+  # Also copy UUID entries inside shared files, e.g. plugins/X/data.yml
+  shared-files: true
+  # A key equal to the player's NAME is copied only inside these sections
+  name-key-parents: [players, users, playerdata, player-data, stats, kills, deaths, killstreaks, streaks, balances, homes, vaults]
+  max-shared-file-size-kb: 5120
+
+# Console commands run after the copy, for data kept in databases.
+# Placeholders: {source} {target} {source_uuid} {target_uuid}
+# "requires" is optional: the command only runs if that plugin is enabled.
+# Note: LuckPerms clone copies ranks and permissions to the target.
+after-copy-commands:
+  - requires: LuckPerms
+    command: "lp user {source_uuid} clone {target_uuid}"

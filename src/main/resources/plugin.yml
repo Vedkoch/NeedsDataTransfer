@@ -1,0 +1,18 @@
+name: NeedsDataTransfer
+version: '${version}'
+main: dev.needsdatatransfer.NeedsDataTransferPlugin
+api-version: '26.2'
+description: "Need's DataTransfer - operators can copy player data from one account to another."
+softdepend: [Vault, Essentials, LuckPerms, PlayerVaults]
+
+commands:
+  datatransfer:
+    description: Copy player data between accounts.
+    usage: "/datatransfer <from> <to> | confirm | cancel | reload"
+    aliases: [dt, ndt]
+    permission: needsdatatransfer.use
+
+permissions:
+  needsdatatransfer.use:
+    description: Use /datatransfer (the sender must also be an operator or the console).
+    default: op
